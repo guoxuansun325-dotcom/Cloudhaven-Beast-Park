@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Cloudhaven Beast Park · Island Adventures</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="park.css"></head>
+<body>
+<svg aria-hidden="true" width="0" height="0"><defs>
+ <symbol id="cloud-curl" viewBox="0 0 104 36"><path d="M1 29Q25 29 28 25Q19 22 24 18Q26 15 33 17C27 8 41 6 47 12C46-1 69-2 68 12C68 21 55 19 57 12Q58 9 62 12M37 28Q47 26 62 27C80 28 86 22 82 17Q78 13 72 17M68 32Q91 33 103 25M36 22Q46 19 58 24M14 33H47"/></symbol>
+ <symbol id="home-mark" viewBox="0 0 40 40"><path d="M2 24Q11 24 17 15L20 8L23 15Q29 24 38 24L31 26H9ZM20 8V4M11 27V34M29 27V34M16 27V34M24 27V34M6 35H34M8 24L5 20M32 24L35 20M2 30H7M38 30H33"/></symbol>
+</defs></svg>
+<canvas id="world"></canvas>
+<section id="hud">
+<div id="locationBox"><button id="compass" aria-label="Park map" title="Park map M"><i class="needle"></i><i class="piece crest"></i></button><div><div id="park">Cloudhaven Beast Park</div><div id="location"></div></div><svg class="twine"><use href="#cloud-curl"/></svg></div>
+<div id="barometer"><button id="weather" aria-expanded="false" aria-controls="forecasts" title="Change weather T"><svg viewBox="0 0 24 24"><path id="weatherIcon"></path></svg><span id="weatherText"></span><span class="arr">⌄</span></button><div id="forecasts" hidden></div></div>
+<nav id="toolbar" aria-label="Explore">
+<button id="expeditions" title="Park Highlights K"><i class="piece fan"></i><span>Tours</span></button>
+<button id="map" title="Island map M"><i class="piece atlasArt"></i><span>Map</span></button>
+<button id="book" title="Field Notes B"><i class="piece codex"></i><span>Notes</span><small id="counter"></small></button>
+<button id="photo" title="Camera G · Quick shot C"><i class="piece lensArt"></i><span>Camera</span></button>
+<div class="toggles">
+<button id="audio" title="Sound V" aria-label="Toggle sound"><i class="piece chimeArt"></i></button>
+<button id="help" title="Visitor Guide H" aria-label="Visitor Guide">?</button>
+</div></nav>
+<div id="sight"></div>
+<div id="status" hidden></div>
+<div id="melody" hidden class="glass"><span>Answer the whales · Low, High, Mid</span><button data-note="0">1 Low</button><button data-note="1">2 Mid</button><button data-note="2">3 High</button></div>
+<div id="toast"></div>
+<div id="action" hidden><button id="act"><kbd>E</kbd><b id="name"></b><span id="verb"></span></button><button id="follow"><kbd>Q</kbd><span>Join me</span></button></div>
+<div id="panel" hidden><b id="lineText"></b><div id="track"><div id="cursor"></div></div></div>
+<div id="dock">
+<button id="airship" title="Ride the balloon L"><i class="piece balloonArt"></i><span id="airText">Balloon</span></button>
+<button id="ride" title="Ride dragon R"><i class="piece wyrm"></i><span>Ride dragon</span></button>
+<button id="sun" title="Day or night N"><i class="piece moon"></i><span>Night</span></button>
+<button id="endFriend" hidden></button>
+</div>
+<div id="tools"><button id="lock">Lock view</button><button id="quality" title="U to change quality">HD</button></div>
+<div id="tips"></div>
+<div id="mobile"><div id="joystick"><span id="nub"></span></div><button id="jump">Jump</button><button id="lower" hidden>Down</button><button id="flySwitch" hidden>Steer</button></div>
+</section>
+<section id="cambox" hidden>
+<div id="viewfinder"></div><div id="camTitle">Cloudhaven Camera · Drag to frame · Tap to focus</div>
+<aside>
+<label>Zoom <output id="zm"></output><input id="zoom" type="range" min="0.83" max="4.5" value="1" step=".01"></label>
+<label>Focus <output id="fc"></output><input id="focus" type="range" min="-0.5" max="1.89" value=".6" step=".001"></label>
+<label>Blur <output id="ap"></output><input id="iris" type="range" min="0" max="1.45" value=".24" step=".01"></label>
+<label>Exposure <output id="ex"></output><input id="ev" type="range" min="-1.65" max="1.65" value="0" step=".05"></label>
+<button id="scenic" title="Next local view J"></button><button id="clay" title="Color / Clay V" aria-pressed="false">Clay V</button><button id="shutter">Save photo</button><button id="camExit">Back</button>
+</aside></section>
+<section id="seaStory" hidden aria-label="Taking Little Whale Home">
+<canvas id="seaWords"></canvas>
+<header id="seaTop"><span id="seaPlace"></span><span id="seaDots"></span><div><button id="seaAuto"></button><button id="seaSound" title="Toggle narration and park sounds">Mute</button><button id="seaPause">Pause</button><button id="seaExit">Exit</button></div></header>
+<div id="seaTrack"></div><button id="seaAction" class="brush" hidden></button>
+<div id="seaBells" hidden><span id="seaPrompt"></span><button>1 Low</button><button>2 Mid</button><button>3 High</button></div>
+<div id="seaEnd" hidden><svg><use href="#cloud-curl"/></svg><p>Cloudhaven Beast Park · A keepsake</p><h2 id="seaEndTitle"></h2><p>From Bellflower Meadow through eleven habitats</p>
+<button id="seaGift" hidden>Save reunion photo</button><button id="seaFree" class="brush">Explore the park</button><button id="seaCover">Title screen</button></div>
+</section>
+<section id="loading">
+  <div class="frontInk">
+   <div class="flyleaf"><svg><use href="#cloud-curl"/></svg>An Island Journal</div>
+   <h1><span>Cloudhaven</span><span>Beast Park</span><i class="redSeal">Wild<br>Isles</i></h1>
+   <div id="warming"><i></i>Waking the mountains</div>
+   <nav hidden id="begin"><button id="enter"><svg><use href="#cloud-curl"/></svg>Explore the park<b>›</b></button><div><button id="byMap">Choose a stop</button><span>◆</span><button id="byTour">Park Highlights</button></div><div id="seaOpen"><button id="seaEnter"><i>Play</i>Taking Little Whale Home</button><span>◆</span><button id="seaPlay">▶ Watch story</button></div></nav>
+  </div>
+  <button id="frontHelp" hidden>Visitor Guide</button>
+</section>
+<div id="veil" hidden><article role="dialog" aria-modal="true" aria-labelledby="title">
+ <header><i class="redSeal" id="chapter"></i><div id="title"></div><span id="subtitle"></span>
+ <nav id="binding" aria-label="Chapters">
+ <button data-page="adventures">Highlights</button><button data-page="map">Map</button><button data-page="book">Notes</button><button data-page="help">Guide</button>
+ </nav>
+ <button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+ <div id="inside"></div>
+</article></div>
+<div id="arrival" hidden aria-hidden="true"><small>Cloudhaven Beast Park</small><b></b><svg><use href="#cloud-curl"/></svg></div>
+<!-- The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script src="park.js"></script></body></html>

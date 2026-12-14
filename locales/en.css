@@ -1,0 +1,205 @@
+:root{--serif:Georgia,"Times New Roman",serif;--pen:Georgia,"Times New Roman",serif}
+body>svg{position:absolute}
+h1{font-size:clamp(39px,min(6.1vw,12vh),128px);margin:3.2vh 0 5vh;transform:rotate(-3deg);text-align:center;line-height:1.02;letter-spacing:-.056em}
+h1 span{display:block}h1 span:first-child{left:0}h1 span+span{margin:.05em 0 0;font-size:.73em;font-style:italic;letter-spacing:-.047em}
+h1 .redSeal{top:67%;right:1%;font-size:.127em!important;letter-spacing:.015em;font-style:normal;line-height:1.08;padding:.38em}
+.flyleaf{letter-spacing:.17em;font-size:clamp(11px,1.07vw,20px);text-transform:uppercase}
+#begin>div,#begin button,#frontHelp,#location,#binding button,#tools,#toolbar>button,#dock button,#act,#verb,#follow,#park,#name,#tips,#seaTop,#seaTop button,#seaBells,#seaBells button,#seaEnd,.brush,#forecasts,#arrival b,#arrival small,#weather,#action,#status,#toast,#title,#subtitle,#folioPortrait h2,.mancols b,.destination b,.plate b,.plate span,.lushuLeaf b,#whither,#camTitle,.animal b{letter-spacing:normal}
+#begin{width:100%;height:auto}#begin>div{flex-wrap:wrap;row-gap:6px}
+#begin #seaOpen{display:flex;gap:8px!important;flex-wrap:wrap;row-gap:7px;padding-inline:0}
+#seaOpen #seaEnter{font:italic 700 clamp(16px,1.36vw,26px) var(--serif);letter-spacing:0}
+#seaOpen #seaPlay{font:600 clamp(12px,1.05vw,18px) var(--serif)}
+#seaEnd{text-align:center;padding:16px}
+#seaEnd h2{font:normal clamp(29px,4vw,65px) var(--serif);text-wrap:balance}
+#seaEnd p{line-height:1.45}
+#seaAction{letter-spacing:0;font-family:var(--serif);max-width:95vw}
+#seaBells #seaPrompt{letter-spacing:0}
+#location{font-size:clamp(16px,2vw,31px)}
+#park{letter-spacing:.09em;font-size:clamp(10px,1vw,15px);text-transform:uppercase}
+#name,#verb,#follow{font-size:clamp(14px,1.4vw,23px)}
+#act,#follow{gap:8px}
+#toolbar>button,#dock button{font-size:14px}
+#title{font-size:clamp(20px,2.2vw,34px)}
+#subtitle{font:600 13px "Segoe UI",sans-serif}
+#binding button{padding-inline:12px}
+#whither{font:italic 15px/1.4 var(--serif);text-wrap:balance}
+.destination{gap:9px}
+.destination small{font:13px/1.4 "Segoe UI",sans-serif}
+#folioPortrait h2{font-size:clamp(21px,2.1vw,34px)}
+#folioPortrait p,.mancols p,.ticketText p{font:16px/1.5 var(--serif)}
+#folioPortrait,#folioPortrait img{max-width:100%}
+#gotoBeast{font-size:16px;white-space:normal;padding-inline:1.25em}
+.plate b{font-size:clamp(19px,1.7vw,30px);text-align:center;text-wrap:balance}
+.ticketText>div,.fishlist{flex-wrap:wrap}
+.ticketText strong{font-size:16px}
+.animal{min-width:0}
+#cambox aside{gap:1vw}
+#cambox button,#cambox label{font-size:15px;letter-spacing:0}
+@media(max-width:1100px){
+#binding button{font-size:15px;padding-inline:9px}
+#binding{gap:3px}
+#subtitle{font-size:12px}
+#folioPortrait p,.mancols p,.ticketText p{font-size:14px}
+.animal b{font-size:15px}.animal small{font-size:12px}
+.plate b{font-size:19px}
+#toolbar>button,#dock button{font-size:12px}
+#cambox aside{flex-wrap:wrap}
+#begin>div{font-size:14px;gap:8px}
+}
+@media(max-height:690px){#folioPortrait{padding:12px}#folioPortrait img{width:min(80%,24vh);margin:8px auto}#folioPortrait p{line-height:1.32;margin:6px 0 9px}}
+@media(max-width:780px){
+#seaOpen>span{display:none}
+#seaTop div{gap:0}#seaTop button{padding-inline:5px}
+#name,#verb,#follow{font-size:13px}
+#park{letter-spacing:.02em}
+#begin>div{font-size:13px}
+#seaOpen #seaEnter{font-size:16px}#seaOpen #seaPlay{font-size:13px}
+#toolbar>button,#dock button{min-width:38px;font-size:11px}
+#binding button{padding-inline:5px}
+#title{font-size:20px}
+#subtitle{font-size:11px;text-align:right}
+#cambox button,#cambox label{font-size:13px}
+#seaBells,#seaBells button{font-size:12px}
+}
+@media(max-width:550px){
+#seaTop{display:flex;flex-wrap:wrap;align-content:start;gap:1px;font-size:12px;line-height:1.15}
+#seaTop>#seaPlace{max-width:29vw}#seaDots{top:44px}#seaTop button{font-size:12px}
+#seaEnd p{font-size:13px;margin:6px}
+#seaEnd h2{font-size:29px}
+#name{max-width:31vw;white-space:normal;line-height:1.1}
+#act,#follow{padding-inline:6px;gap:4px}
+#verb{max-width:28vw;white-space:normal;line-height:1.1}
+#follow span{max-width:23vw}
+#toolbar>button,#dock button{font-size:11px}
+#arrival b{font-size:clamp(20px,6.8vw,30px)}
+.byHome{flex-wrap:wrap}.byHome select{flex-basis:100%}.byHome button{flex:1}
+}
+@media(max-aspect-ratio:4/5){
+.frontInk{width:96%;height:48%} h1{font-size:min(11vw,6.8vh);margin:1.5vh 0 2.6vh}
+h1 .redSeal{font-size:.17em!important;right:-6%}
+#enter{font-size:17px;padding:10px 2em}
+#begin #seaOpen{margin-top:7px!important;gap:5px!important}
+.flyleaf{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+h1{font-size:min(6.4vw,11vh);margin:1.5vh 0 3vh}
+.flyleaf{font-size:10px}
+#enter{font-size:15px;padding-block:7px}
+#seaOpen #seaEnter{font-size:15px}
+#seaOpen #seaPlay{font-size:12px}
+#seaOpen>span{display:none}
+#seaEnd h2{font-size:24px}
+#frontHelp{font-size:12px}
+}
+
+#enter{margin-inline:auto}
+#act #name{border-right:1px solid #efcd888a;padding-right:10px}
+#whither{white-space:normal;height:auto;min-height:32px;overflow:visible;padding:5px 8px}
+.ticketText>div{flex-direction:column;align-items:start;gap:6px}
+.ticketText strong{white-space:normal}
+#seaPlace{font-family:Georgia,serif}
+@media(max-width:780px){
+#whither{font-size:13px;min-height:47px}
+#binding button{font-size:14px}
+#camTitle{text-align:center}
+#cambox aside{gap:6px 3%;font-size:12px}
+#cambox label{width:20%;display:flex;flex-direction:column;gap:2px}
+#cambox label output{margin:0}
+#cambox button{font-size:12px}
+#camExit{padding:8px}
+#scenic{max-width:33vw;text-align:center;line-height:1.2}
+#shutter{padding:9px 13px}
+#verb,#name,#follow{white-space:normal;line-height:1.15}
+#seaOpen #seaPlay{padding-inline:7px}
+}
+@media(max-width:550px){
+#locationBox{gap:4px;width:calc(100% - 225px)}
+#park{display:none}#location{white-space:normal;font:700 15px/1.15 var(--serif)}
+#toolbar{gap:4px}
+#toolbar>button{min-width:34px;font-size:10px}
+#toolbar>button .piece,#toolbar>button:first-child .piece{width:32px;height:31px}
+#compass{flex:none;width:36px;height:36px}
+#barometer{left:4px;top:calc(var(--top) + 39px)}
+#status{top:calc(var(--top) + 79px)}
+#action{max-width:97vw;padding-inline:18px}
+#act{min-width:0}#act #name{padding-right:6px}#follow span{white-space:normal}
+article header{gap:5px 6px}
+article header #title{font-size:17px}
+article header #subtitle{font-size:10px;flex:1;min-width:0;text-wrap:balance}
+#chapter{width:24px;height:25px;font-size:14px}#binding{margin-inline:0}
+#binding button{padding-inline:3px}
+#endFriend{max-width:21vw;line-height:1.15!important}
+#begin #seaOpen{gap:5px!important;flex-direction:column}
+#begin #seaPlay{padding:4px 12px}
+#action:has(#follow:not([hidden])) #act #name{max-width:28vw}
+}
+@media(max-width:365px){
+#locationBox{width:calc(100% - 201px)}
+#location{font-size:13px}#compass{width:31px;height:31px}
+#toolbar{gap:2px}#toolbar>button{min-width:31px}
+#toolbar>button .piece{width:29px}
+.toggles{padding-left:3px}
+.tickets{grid-template-columns:minmax(0,1fr)}
+.plate{height:270px}
+#seaTop{font-size:11px}#seaTop button{font-size:11px;padding-inline:4px}
+#seaBells{padding:3px;gap:2px}
+#seaBells button{padding-inline:3px}
+#cambox button{font-size:11px}
+#shutter{padding:9px 10px}
+#seaPlace{max-width:31vw}
+#camTitle{font-size:12px;line-height:1.3}
+#binding button{font-size:13px}
+article header #title{font-size:15px}
+#endFriend{max-width:20vw}
+}
+@media(max-height:600px) and (orientation:portrait){
+#begin #seaOpen{margin-top:4px!important;padding-block:3px!important}
+#begin #seaEnter{font-size:15px}
+#begin>div{margin-top:6px}
+.frontInk{height:52%}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #action{max-width:49vw;white-space:normal;text-align:center}
+ #act #name,#act #verb,#follow{font-size:12px;line-height:1.2;white-space:normal}
+ #cambox aside{display:flex;flex-wrap:nowrap;gap:1.3vw}
+ #cambox label{width:11%;display:flex;flex-direction:column;gap:0}
+ #cambox label,#cambox button{font-size:12px}
+ #cambox #scenic{max-width:16vw}
+ #shutter{padding:10px}
+ #seaEnd p{margin:1px}
+}
+
+@media(max-width:550px){
+#compass{margin-right:3px}
+#locationBox{gap:5px}
+#location{font-size:14px}
+#toolbar{gap:5px}
+#expeditions,#book,#map,#photo{min-height:40px}
+#camTitle{max-width:92vw}
+#cambox label{font-size:12px}
+#dock span{max-width:60px;text-wrap:balance;line-height:1.2}
+#counter{right:0}
+#binding{padding-right:4px}
+}
+@media(max-width:365px){
+#locationBox{width:calc(100% - 205px)}
+#toolbar{gap:2px}
+#location{font-size:12px}
+#dock button{font-size:10px}
+#camTitle{font-size:12px}
+#cambox label{font-size:11px}
+}
+@media(min-width:781px){#counter{right:0}}
+
+
+@media(max-width:550px){
+ #locationBox>div{min-width:0;max-width:calc(100% - 45px);width:fit-content}
+ #location{max-width:100%;line-height:1.15}
+ #locationBox{width:calc(100% - 239px)}
+ #dock span{white-space:nowrap;max-width:none}
+ #dock button{font-size:10.5px}
+}
+@media(max-width:365px){
+ #locationBox{width:calc(100% - 205px)}#locationBox>div{max-width:calc(100% - 39px)}
+ #dock button{font-size:10px}
+}

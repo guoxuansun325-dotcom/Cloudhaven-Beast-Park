@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>云栖奇兽园 · 岛屿漫游</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="park.css"></head>
+<body>
+<svg aria-hidden="true" width="0" height="0"><defs>
+ <symbol id="cloud-curl" viewBox="0 0 104 36"><path d="M1 29Q25 29 28 25Q19 22 24 18Q26 15 33 17C27 8 41 6 47 12C46-1 69-2 68 12C68 21 55 19 57 12Q58 9 62 12M37 28Q47 26 62 27C80 28 86 22 82 17Q78 13 72 17M68 32Q91 33 103 25M36 22Q46 19 58 24M14 33H47"/></symbol>
+ <symbol id="home-mark" viewBox="0 0 40 40"><path d="M2 24Q11 24 17 15L20 8L23 15Q29 24 38 24L31 26H9ZM20 8V4M11 27V34M29 27V34M16 27V34M24 27V34M6 35H34M8 24L5 20M32 24L35 20M2 30H7M38 30H33"/></symbol>
+</defs></svg>
+<canvas id="world"></canvas>
+<section id="hud">
+<div id="locationBox"><button id="compass" aria-label="园区地图" title="园区地图 M"><i class="needle"></i><i class="piece crest"></i></button><div><div id="park">云栖奇兽园</div><div id="location"></div></div><svg class="twine"><use href="#cloud-curl"/></svg></div>
+<div id="barometer"><button id="weather" aria-expanded="false" aria-controls="forecasts" title="切换天气 T"><svg viewBox="0 0 24 24"><path id="weatherIcon"></path></svg><span id="weatherText"></span><span class="arr">⌄</span></button><div id="forecasts" hidden></div></div>
+<nav id="toolbar" aria-label="游园">
+<button id="expeditions" title="今日奇观 K"><i class="piece fan"></i><span>奇观</span></button>
+<button id="map" title="群岛舆图 M"><i class="piece atlasArt"></i><span>地图</span></button>
+<button id="book" title="奇兽手记 B"><i class="piece codex"></i><span>手记</span><small id="counter"></small></button>
+<button id="photo" title="相机 G · 快速拍照 C"><i class="piece lensArt"></i><span>相机</span></button>
+<div class="toggles">
+<button id="audio" title="声音 V" aria-label="切换声音"><i class="piece chimeArt"></i></button>
+<button id="help" title="游园指南 H" aria-label="游园指南">问</button>
+</div></nav>
+<div id="sight"></div>
+<div id="status" hidden></div>
+<div id="melody" hidden class="glass"><span>回应鲸歌　低 · 高 · 中</span><button data-note="0">1　低</button><button data-note="1">2　中</button><button data-note="2">3　高</button></div>
+<div id="toast"></div>
+<div id="action" hidden><button id="act"><kbd>E</kbd><b id="name"></b><span id="verb"></span></button><button id="follow"><kbd>Q</kbd><span>同行</span></button></div>
+<div id="panel" hidden><b id="lineText"></b><div id="track"><div id="cursor"></div></div></div>
+<div id="dock">
+<button id="airship" title="乘热气球 L"><i class="piece balloonArt"></i><span id="airText">热气球</span></button>
+<button id="ride" title="骑龙 R"><i class="piece wyrm"></i><span>骑龙</span></button>
+<button id="sun" title="昼夜 N"><i class="piece moon"></i><span>入夜</span></button>
+<button id="endFriend" hidden></button>
+</div>
+<div id="tools"><button id="lock">锁定视角</button><button id="quality" title="按 U 切换画质">高清</button></div>
+<div id="tips"></div>
+<div id="mobile"><div id="joystick"><span id="nub"></span></div><button id="jump">跳跃</button><button id="lower" hidden>下降</button><button id="flySwitch" hidden>驾驶</button></div>
+</section>
+<section id="cambox" hidden>
+<div id="viewfinder"></div><div id="camTitle">云栖相机　·　拖动取景　·　点击画面对焦</div>
+<aside>
+<label>变焦 <output id="zm"></output><input id="zoom" type="range" min="0.83" max="4.5" value="1" step=".01"></label>
+<label>对焦 <output id="fc"></output><input id="focus" type="range" min="-0.5" max="1.89" value=".6" step=".001"></label>
+<label>虚化 <output id="ap"></output><input id="iris" type="range" min="0" max="1.45" value=".24" step=".01"></label>
+<label>曝光 <output id="ex"></output><input id="ev" type="range" min="-1.65" max="1.65" value="0" step=".05"></label>
+<button id="scenic" title="切换本区机位 J"></button><button id="clay" title="实景 / 白模 V" aria-pressed="false">白模 V</button><button id="shutter">保存照片</button><button id="camExit">返回</button>
+</aside></section>
+<section id="seaStory" hidden aria-label="送小鲸回家">
+<canvas id="seaWords"></canvas>
+<header id="seaTop"><span id="seaPlace"></span><span id="seaDots"></span><div><button id="seaAuto"></button><button id="seaSound" title="切换旁白和园内声音">静音</button><button id="seaPause">暂停</button><button id="seaExit">离开</button></div></header>
+<div id="seaTrack"></div><button id="seaAction" class="brush" hidden></button>
+<div id="seaBells" hidden><span id="seaPrompt"></span><button>1 低</button><button>2 中</button><button>3 高</button></div>
+<div id="seaEnd" hidden><svg><use href="#cloud-curl"/></svg><p>云栖奇兽园　·　归鲸纪念</p><h2 id="seaEndTitle"></h2><p>风铃花原出发　　经过十一座栖地</p>
+<button id="seaGift" hidden>保存重逢照</button><button id="seaFree" class="brush">留下来漫游</button><button id="seaCover">回到封面</button></div>
+</section>
+<section id="loading">
+  <div class="frontInk">
+   <div class="flyleaf"><svg><use href="#cloud-curl"/></svg>山 海 行 笺</div>
+   <h1><span>云栖</span><span>奇兽园</span><i class="redSeal">山海<br>有灵</i></h1>
+   <div id="warming"><i></i>正在唤醒群山</div>
+   <nav hidden id="begin"><button id="enter"><svg><use href="#cloud-curl"/></svg>入园漫游<b>›</b></button><div><button id="byMap">展图选景</button><span>◆</span><button id="byTour">今日奇观</button></div><div id="seaOpen"><button id="seaEnter"><i>互动</i>送小鲸回家</button><span>◆</span><button id="seaPlay">▶ 观看全程</button></div></nav>
+  </div>
+  <button id="frontHelp" hidden>游园指南</button>
+</section>
+<div id="veil" hidden><article role="dialog" aria-modal="true" aria-labelledby="title">
+ <header><i class="redSeal" id="chapter"></i><div id="title"></div><span id="subtitle"></span>
+ <nav id="binding" aria-label="翻页">
+ <button data-page="adventures">奇观</button><button data-page="map">地图</button><button data-page="book">手记</button><button data-page="help">指南</button>
+ </nav>
+ <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+ <div id="inside"></div>
+</article></div>
+<div id="arrival" hidden aria-hidden="true"><small>云 栖 奇 兽 园</small><b></b><svg><use href="#cloud-curl"/></svg></div>
+<!-- The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script src="park.js"></script></body></html>
